@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+runs/
+work/
+evaluation/data/
+construct_MMSAQA/dumps/
+construct_MMSAQA/*_output/

@@ -1,0 +1,163 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "Search",
+      "description": "Web search, using traditional search engines like google, complex questions need to be broken down into simple queries",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of search queries. You can search up to 5 queries at the same time."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "ScholarSearch",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "学术搜索问题"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "description": "这是一个学术文献搜索工具，输入学术搜索问题，返回相关的学术论文、研究报告等文献信息。搜索问题应该简洁清晰，复杂问题应该拆解成多步并一步一步搜索。适用于查找专业研究成果，论文等。如果没有搜索到有用的页面，可以调整问题描述（如减少限定词、更换搜索思路）后再次搜索。搜索结果质量和语种有关，对于中文资源可以尝试输入中文问题，非中资源可以尝试使用英文或对应语种。"
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "ImageSearch",
+      "description": "这是一个联网搜索工具，输入搜索问题，返回问题相关的图片链接列表与对应的原始网页url等信息。搜索问题应该简洁清晰，复杂问题应该拆解成多步并一步一步搜索。如果没有搜索到有用的页面，可以调整问题描述（如减少限定词、更换搜索思路）后再次搜索。搜索结果质量和语种有关，对于中文资源可以尝试输入中文问题，非中资源可以尝试使用英文或对应语种。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "搜索问题"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "VisualSearch",
+      "description": "这是一个视觉搜索工具，用于从全网搜索到与输入图片相似的图片结果。基于图片进行搜索，返回相关图片、视频和产品信息。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reference_id": {
+            "type": "string",
+            "description": "作为搜索输入的图片标识。**必须**使用完整格式如'<image: 0>'、'<image: 2>'等，不能使用简单数字'0'、'2'。请直接复制对话历史中看到的图片标识，例如看到'<image: 0>'就输入'<image: 0>'，看到'<image: 2>'就输入'<image: 2>'。"
+          },
+          "region_of_interest": {
+            "type": "string",
+            "description": "重点关注的图片区域，**必须**是字符串格式的数组，包含4个浮点数值（0-1之间），表示关注区域在全图中的归一化坐标。格式：'[min_x, min_y, max_x, max_y]'。示例：'[0.15, 0.0, 0.85, 0.55]'表示从左15%到右85%、从顶部0%到55%的区域。不提供则默认为全图'[0, 0, 1, 1]'。注意：必须用字符串格式，不能直接传数组。"
+          },
+          "thumbnail_size": {
+            "type": "string",
+            "description": "返回图片大小，可选：tiny/small/medium/large；分别对应图片的图片长边像素为：112/224/448/896。",
+            "enum": [
+              "tiny",
+              "small",
+              "medium",
+              "large"
+            ],
+            "default": "medium"
+          }
+        },
+        "required": [
+          "reference_id"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "ImageRead",
+      "description": "这是一个图片读取工具，用于把指定图片本身（像素内容）加载到上下文中，以便你直接观察、感知图片内容。适用于需要查看某张图片具体内容的场景：如判断图中人物/物体/文字、比对细节、确认图片是否与问题相关等。输入图片标识（image_id），返回该图片供你直接查看。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reference_id": {
+            "type": "string",
+            "description": "要读取的图片标识。**必须**使用完整格式如'<image: 0>'、'<image: 2>'等，不能使用简单数字'0'、'2'。请直接复制对话历史中看到的图片标识，例如看到'<image: 0>'就输入'<image: 0>'，看到'<image: 2>'就输入'<image: 2>'。"
+          }
+        },
+        "required": [
+          "reference_id"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "ImageZoomIn",
+      "description": "这是一个图片区域放大读取工具。与 ImageRead 类似，也是把图片像素加载到上下文供你直接观察，区别在于**只裁剪并读取你指定坐标的子区域**（相当于放大局部看细节）。适用于图片较大、关键信息在某个局部的场景：如看清图中的小字/标牌/角落的物体/局部纹理等。先用 ImageRead 看全图定位大致区域，再用本工具放大该区域看细节。输入图片标识（image_id）和归一化坐标区域，返回裁剪后的子图供你查看。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reference_id": {
+            "type": "string",
+            "description": "要读取的图片标识。**必须**使用完整格式如'<image: 0>'、'<image: 2>'等，不能使用简单数字'0'、'2'。请直接复制对话历史中看到的图片标识。"
+          },
+          "region": {
+            "type": "string",
+            "description": "要放大读取的图片区域，**必须**是字符串格式的数组，包含4个浮点数值（0-1之间），表示区域在全图中的归一化坐标。格式：'[min_x, min_y, max_x, max_y]'。示例：'[0.15, 0.0, 0.85, 0.55]'表示从左15%到右85%、从顶部0%到55%的区域。注意：必须用字符串格式，不能直接传数组；min 必须小于 max。"
+          }
+        },
+        "required": [
+          "reference_id",
+          "region"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "LinkReader",
+      "description": "这是一个链接浏览工具，可以打开链接（可以是网页、pdf等）并根据需求描述汇总页面上的所有相关信息。建议对所有有价值的链接都调用该工具来获取信息，有价值的链接包括但不限于如下几种：1.任务中明确提供的网址，2.搜索结果提供的带有相关摘要的网址（图片搜索返回的图片来源网址也在此范围中），3. 之前调用LinkReader返回的内容中包含的且判断可能含有有用信息的网址。请尽量避免自己凭空构造链接。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "目标链接，应该是一个完整的url（以 http 开头）"
+          },
+          "description": {
+            "type": "string",
+            "description": "需求描述文本，详细描述在当前url内想要获取的内容"
+          }
+        },
+        "required": [
+          "url",
+          "description"
+        ]
+      }
+    }
+  }
+]
